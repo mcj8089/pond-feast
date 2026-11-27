@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Pond Feast: Frog Tongue Frenzy — Free Frog Arcade Game</title>
+  <meta name="description" content="Pond Feast is a free browser arcade game: a happy frog, six lanes of flies and 30 seconds on the clock. Flick your tongue, catch golden flies, dodge the wasps and top the pond scoreboard. No download, no account." />
+  <meta name="keywords" content="pond feast, frog game, frog eats flies, tongue flick game, arcade timing game, free browser game, html5 frog game, kids arcade game, 青蛙吃苍蝇, 蛙舌游戏, 池塘小游戏, 弹舌游戏, 网页休闲游戏" />
+  <meta name="theme-color" content="#0d2b1e" />
+  <meta name="author" content="Pipy Games" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pipygames.com/games/pond-feast/" />
+
+  <meta property="og:type" content="game" />
+  <meta property="og:site_name" content="Pipy Games" />
+  <meta property="og:url" content="https://pipygames.com/games/pond-feast/" />
+  <meta property="og:title" content="Pond Feast: Frog Tongue Frenzy — Free Frog Arcade" />
+  <meta property="og:description" content="One frog. Six lanes. Thirty seconds of pure tongue flicking. Catch the gold, dodge the wasps — free in your browser." />
+  <meta property="og:image" content="https://pipygames.com/games/pond-feast/assets/images/thumbnail.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pond Feast: Frog Tongue Frenzy — Free Frog Arcade" />
+  <meta name="twitter:description" content="Flick your tongue, feast on flies and beat the clock. Free browser game." />
+  <meta name="twitter:image" content="https://pipygames.com/games/pond-feast/assets/images/thumbnail.png" />
+
+  <link rel="icon" href="assets/images/sprites/emblem.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/sprites/emblem.png" />
+  <link rel="preload" as="image" href="assets/images/keyart.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Pond Feast: Frog Tongue Frenzy",
+    "url": "https://pipygames.com/games/pond-feast/",
+    "description": "A free arcade frog game for the browser: flick your tongue at six lanes of flies in 30-second rounds, catch golden flies, dodge wasps and climb the pond scoreboard.",
+    "genre": ["Arcade", "Casual", "Kids"],
+    "gameGenre": "Arcade timing game",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web browser",
+    "inLanguage": "en, zh",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-screen="menu">
+  <div id="app">
+    <div class="global-grain" aria-hidden="true"></div>
+
+    <!-- ==================== 开屏（站点网址 → 健康忠告 → 加载进度） ==================== -->
+    <div id="loading" class="loading step-site" role="status" aria-live="polite" aria-label="Pond Feast is loading">
+      <div class="loading-sky" aria-hidden="true"></div>
+      <div class="loading-hills" aria-hidden="true"><i></i><i></i></div>
+      <div class="loading-water" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="loading-reeds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="loading-card">
+        <!-- 阶段 1 · 站点网址 -->
+        <div class="loading-phase loading-phase-site">
+          <span class="site-emblem" aria-hidden="true"><img src="assets/images/sprites/emblem.png" alt="" /></span>
+          <div class="loading-site" id="loading-site">pipygames.com</div>
+        </div>
+
+        <!-- 阶段 2 · 健康忠告 + 加载进度（同页显示） -->
+        <div class="loading-phase loading-load">
+          <p class="kicker" id="loading-sub" data-i18n="loading_sub">POND FEAST · FROG TONGUE FRENZY</p>
+          <h1 id="loading-title" data-i18n="splash_tip">Flies are warming up in the reeds…</h1>
+          <div id="loading-bar" class="loading-bar">
+            <i id="loading-fill"></i>
+            <span class="loading-sweep" aria-hidden="true"></span>
+          </div>
+          <div class="loading-meta">
+            <span class="loading-assets" data-i18n="loading_assets">Filling the pond</span>
+            <span id="loading-pct">0%</span>
+          </div>
+          <!-- 健康游戏忠告：页脚小字，随语言配置单语显示 -->
+          <p class="loading-health" id="loading-health" data-i18n="splash_health">Healthy gaming notice: mind your posture, rest your eyes, and take a break every 30 minutes. Play in moderation.</p>
+        </div>
+      </div>
+
+      <span class="loading-fly f1" aria-hidden="true"></span>
+      <span class="loading-fly f2" aria-hidden="true"></span>
+      <span class="loading-fly f3" aria-hidden="true"></span>
+    </div>
+
+    <main id="screens">
+      <!-- ==================== 主菜单 ==================== -->
+      <section id="screen-menu" class="screen menu-screen" aria-label="Pond Feast main menu">
+        <div class="menu-bg" aria-hidden="true">
+          <img class="menu-keyart" src="assets/images/keyart.jpg" alt="" />
+          <div class="menu-shade"></div>
+          <div class="menu-caustic"></div>
+          <div class="menu-fireflies"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <header class="menu-top">
+          <div class="brand-lockup">
+            <img src="assets/images/sprites/emblem.png" alt="Pond Feast emblem" />
+            <div>
+              <span class="brand-name">POND FEAST</span>
+              <span class="brand-sub" data-i18n="menu_sub">FROG TONGUE FRENZY</span>
+            </div>
+          </div>
+          <div class="menu-stats">
+            <div class="stat">
+              <span data-i18n="menu_best">Best</span>
+              <strong id="stat-best">0</strong>
+            </div>
+            <div class="stat">
+              <span data-i18n="menu_feasted">Flies feasted</span>
+              <strong id="stat-total">0</strong>
+            </div>
+            <div class="stat">
+              <span data-i18n="menu_rounds">Rounds</span>
+              <strong id="stat-rounds">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="menu-body">
+          <div class="menu-copy">
+            <p class="kicker" data-i18n="menu_kicker">PIPY GAMES PRESENTS</p>
+            <h1 class="hero-title"><span class="title-line">POND</span><span class="title-line title-accent">FEAST</span></h1>
+            <p class="menu-sub" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+            <p class="tagline" data-i18n="menu_tagline">One frog. Six lanes. Thirty seconds of pure flicking.</p>
+
+            <div class="menu-actions">
+              <button type="button" id="btn-play" class="btn btn-leaf btn-wide">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5c3.2-1.9 7-1.4 9.6 1.2 2.6 2.6 3.1 6.4 1.2 9.6-1 1.7-2.7 3-4.7 3.6l-4.6 1.4c-1 .3-1.8-.5-1.5-1.5l1.4-4.6c.6-2 1.9-3.7 3.6-4.7-2.3.2-4.4 1.4-5.7 3.3-.4-2.9 1-5.8 3.6-7.3-.9-.4-1.9-.7-2.9-1z"/></svg>
+                </span>
+                <span class="btn-copy">
+                  <strong data-i18n="menu_play">Play Now</strong>
+                  <small data-i18n="menu_play_sub">A fresh 30-second feast</small>
+                </span>
+              </button>
+              <button type="button" id="btn-scoreboard" class="btn btn-ghost btn-wide">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+                </span>
+                <span class="btn-copy">
+                  <strong data-i18n="menu_scoreboard">Scoreboard</strong>
+                  <small data-i18n="menu_scoreboard_sub">Top 10 tongue legends</small>
+                </span>
+              </button>
+              <button type="button" id="btn-howto" class="btn btn-ghost btn-wide">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9.5 9a2.6 2.6 0 1 1 3.9 2.2c-.9.6-1.4 1.1-1.4 2.3"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+                </span>
+                <span class="btn-copy">
+                  <strong data-i18n="menu_howto">How to Play</strong>
+                  <small data-i18n="howto_2_title">Flick your tongue</small>
+                </span>
+              </button>
+              <div class="menu-links">
+                <button type="button" id="btn-settings" class="text-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.36.4.66.74.86.3.18.64.27.98.27H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.87z"/>
+                  </svg>
+                  <span data-i18n="menu_settings">Settings</span>
+                </button>
+                <button type="button" id="btn-share" class="text-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <path d="M8.6 10.7l6.8-4.1M8.6 13.3l6.8 4.1"/>
+                  </svg>
+                  <span data-i18n="menu_share">Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-portrait">
+            <div class="porthole">
+              <img src="assets/images/sprites/emblem.png" alt="Pond Feast frog crest" />
+              <div class="porthole-glass" aria-hidden="true"></div>
+            </div>
+            <p class="portrait-caption"><span>POND FEAST</span><span>EST. 2026</span></p>
+            <div class="vine-divider" aria-hidden="true"></div>
+            <p class="portrait-note" data-i18n="results_tip">Golden flies pay triple — and wasps are always watching.</p>
+          </div>
+        </div>
+
+        <footer class="menu-foot">
+          <p class="menu-foot-line" data-i18n="menu_foot">Every frog, fly and ripple in Pond Feast is hand-painted original art.</p>
+          <p class="menu-keys" aria-hidden="true" id="menu-keys">CLICK / TAP · MOVE TO AIM · ESC PAUSE</p>
+        </footer>
+      </section>
+
+      <!-- ==================== 游戏 ==================== -->
+      <section id="screen-game" class="screen game-screen" aria-label="Pond Feast game">
+        <canvas id="game-canvas" aria-label="Pond scene: frog on a lily pad flicking its tongue at flies"></canvas>
+
+        <header class="game-hud">
+          <div class="hud-chip time-chip" id="hud-time-wrap">
+            <span class="chip-label" data-i18n="hud_time">Time</span>
+            <span class="chip-value" id="hud-time">30</span>
+          </div>
+          <div class="hud-chip combo-chip hidden" id="hud-combo-wrap">
+            <span class="chip-label" data-i18n="hud_combo">Streak</span>
+            <span class="chip-value" id="hud-combo">0</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label" data-i18n="hud_score">Score</span>
+            <span class="chip-value" id="hud-score">0</span>
+          </div>
+          <button type="button" id="btn-pause" class="hud-btn pause-btn" aria-label="Pause" data-i18n-title="hud_pause">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <span data-i18n="hud_pause">Pause</span>
+          </button>
+        </header>
+
+        <p id="game-hint" class="game-hint"></p>
+        <div id="judge" class="judge" aria-hidden="true"><span id="judge-text"></span></div>
+      </section>
+
+      <!-- ==================== 记分牌 ==================== -->
+      <section id="screen-scoreboard" class="screen scoreboard-screen hidden" aria-label="Scoreboard">
+        <div class="chart-bg" aria-hidden="true"></div>
+        <header class="page-head">
+          <button type="button" id="board-back" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            <span data-i18n="back">Back</span>
+          </button>
+          <div class="page-head-copy">
+            <p class="kicker" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+            <h1 data-i18n="board_title">Scoreboard</h1>
+            <p class="page-sub" data-i18n="board_sub">Top 10 tongue legends of this pond</p>
+          </div>
+        </header>
+        <div class="board-body">
+          <ol id="board-list" class="board-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 新手引导（分步教学） ==================== -->
+    <div id="tutorial" class="overlay overlay-tutorial hidden" role="dialog" aria-modal="true" aria-label="Tutorial">
+      <div class="tut-dim" id="tut-dim"></div>
+
+      <!-- 动画演示层：手指/光标 + 轨迹，由 JS 定位 -->
+      <div class="tut-stage" id="tut-stage" aria-hidden="true">
+        <!-- 手指点按动画（移动端风格） -->
+        <div class="tut-hand" id="tut-hand">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <radialGradient id="tutHandGlow" cx="50%" cy="42%" r="55%">
+                <stop offset="0%" stop-color="#fffbe8" stop-opacity=".95"/>
+                <stop offset="100%" stop-color="#ffd76e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="26" r="26" fill="url(#tutHandGlow)"/>
+            <path d="M32 14c2.6 0 4.4 1.9 4.4 4.6v8.1l6.3 1.9c2.9.9 4.8 3.5 4.5 6.6l-.7 7.4c-.4 4.3-4 7.6-8.3 7.6h-6.1c-2.6 0-5-1.2-6.6-3.3l-6.3-8.2c-1.2-1.6-.9-3.8.6-5 1.3-1 3.1-1 4.4 0l2.4 1.9V18.6c0-2.7 1.8-4.6 4.4-4.6z"
+                  fill="#ffe9c4" stroke="#8a5a2b" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M32 18.5v11" stroke="#e8b880" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="tut-ripple" aria-hidden="true"></span>
+        </div>
+
+        <!-- 桌面鼠标演示 -->
+        <div class="tut-mouse" id="tut-mouse">
+          <svg viewBox="0 0 40 56" aria-hidden="true">
+            <path d="M20 2C11.7 2 5 8.7 5 17v22c0 8.3 6.7 15 15 15s15-6.7 15-15V17C35 8.7 28.3 2 20 2z"
+                  fill="#fff8ea" stroke="#7c4a1e" stroke-width="2.6"/>
+            <path d="M20 8v13" stroke="#7c4a1e" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8c-6.4 0-11.6 3.6-13.6 8.6h27.2C31.6 11.6 26.4 8 20 8z" fill="#ffd76e"/>
+            <circle class="tut-mouse-led" cx="20" cy="47" r="2.2" fill="#57a863"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 气泡文案 -->
+      <div class="tut-bubble" id="tut-bubble" role="status">
+        <p class="tut-step-tag" id="tut-tag">1 / 4</p>
+        <h3 id="tut-title">Watch the flies</h3>
+        <p id="tut-body">Flies cross six lanes…</p>
+        <div class="tut-actions">
+          <button type="button" id="tut-skip" class="tut-btn tut-btn-quiet" data-i18n="tut_skip">Skip</button>
+          <button type="button" id="tut-next" class="tut-btn tut-btn-go" data-i18n="ok">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 暂停 ==================== -->
+    <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="panel panel-pause">
+        <p class="kicker" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+        <h2 id="pause-title" data-i18n="pause_title">Paused</h2>
+        <p class="panel-sub" data-i18n="pause_sub">The flies are holding their breath…</p>
+        <div class="vine-divider" aria-hidden="true"></div>
+        <div class="panel-actions">
+          <button type="button" id="pause-resume" class="btn btn-leaf btn-block" data-i18n="pause_resume">Resume</button>
+          <button type="button" id="pause-restart" class="btn btn-ghost btn-block" data-i18n="pause_restart">Restart round</button>
+          <button type="button" id="pause-quit" class="btn btn-quiet btn-block" data-i18n="pause_quit">Leave pond</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 结算 ==================== -->
+    <div id="overlay-results" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="results-title">
+      <div class="panel panel-results">
+        <div class="results-head">
+          <div class="results-head-copy">
+            <p class="kicker" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+            <h2 id="results-title" data-i18n="results_win_title">Feast Complete!</h2>
+          </div>
+          <span id="results-newbest" class="best-badge hidden" data-i18n="results_newbest">New personal best!</span>
+        </div>
+
+        <div class="results-hero">
+          <div class="result-hero-row">
+            <span class="result-label" data-i18n="results_score">Score</span>
+            <strong class="result-big" id="res-score">0</strong>
+          </div>
+          <div class="result-hero-row sub">
+            <span class="result-label" data-i18n="results_best">Best</span>
+            <strong id="res-best">0</strong>
+          </div>
+        </div>
+
+        <div class="vine-divider" aria-hidden="true"></div>
+
+        <div class="results-grid">
+          <div class="result-row" id="res-caught">
+            <span class="result-label" data-i18n="results_caught">Flies caught</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-gold">
+            <span class="result-label" data-i18n="results_gold">Gold caught</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-accuracy">
+            <span class="result-label" data-i18n="results_accuracy">Accuracy</span>
+            <strong class="result-value">0%</strong>
+          </div>
+          <div class="result-row" id="res-streak">
+            <span class="result-label" data-i18n="results_streak">Best streak</span>
+            <strong class="result-value">0</strong>
+          </div>
+          <div class="result-row" id="res-grade">
+            <span class="result-label" data-i18n="results_grade">Grade</span>
+            <strong class="result-value">—</strong>
+          </div>
+          <div class="result-row" id="res-doubled">
+            <span class="result-label" data-i18n="results_score">Score</span>
+            <strong class="result-value">0</strong>
+          </div>
+        </div>
+
+        <p class="stars-hint" data-i18n="results_tip">Golden flies pay triple — and wasps are always watching.</p>
+
+        <div class="panel-actions results-actions">
+          <button type="button" id="results-double" class="btn btn-bonus btn-block" data-i18n="results_double" hidden>Double the score (ad)</button>
+          <div class="btn-pair">
+            <button type="button" id="results-replay" class="btn btn-leaf" data-i18n="results_replay">Play Again</button>
+            <button type="button" id="results-share" class="btn btn-ghost" data-i18n="results_share">Share Score</button>
+          </div>
+          <button type="button" id="results-menu" class="btn btn-quiet btn-block" data-i18n="results_menu">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 设置 ==================== -->
+    <div id="overlay-settings" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="panel panel-settings">
+        <header class="panel-head">
+          <div>
+            <p class="kicker" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+            <h2 id="settings-title" data-i18n="settings_title">Settings</h2>
+          </div>
+          <button type="button" id="settings-close" class="close-btn" aria-label="Close settings">×</button>
+        </header>
+
+        <section class="settings-section">
+          <h3 data-i18n="set_audio">Audio</h3>
+          <label class="range-row" for="set-master">
+            <span data-i18n="set_master">Master</span>
+            <input id="set-master" type="range" min="0" max="100" step="1" value="85" />
+            <output id="set-master-val" for="set-master">85%</output>
+          </label>
+          <label class="range-row" for="set-sfx">
+            <span data-i18n="set_sfx">Sound effects</span>
+            <input id="set-sfx" type="range" min="0" max="100" step="1" value="80" />
+            <output id="set-sfx-val" for="set-sfx">80%</output>
+          </label>
+          <label class="range-row" for="set-music">
+            <span data-i18n="set_music">Music</span>
+            <input id="set-music" type="range" min="0" max="100" step="1" value="60" />
+            <output id="set-music-val" for="set-music">60%</output>
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <h3 data-i18n="set_display">Display</h3>
+          <label class="select-row" for="set-quality">
+            <span data-i18n="set_quality">Render quality</span>
+            <select id="set-quality">
+              <option value="auto" data-i18n="set_quality_auto">Auto</option>
+              <option value="high" data-i18n="set_quality_high">High</option>
+              <option value="balanced" data-i18n="set_quality_balanced">Balanced</option>
+              <option value="fast" data-i18n="set_quality_fast">Fast</option>
+            </select>
+          </label>
+          <div class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="set_theme">Pond time</strong>
+              <small data-i18n="set_theme_day">Day / Night scene</small>
+            </span>
+            <div class="seg-btns" id="set-theme">
+              <button type="button" data-theme="day" class="seg-btn" data-i18n="set_theme_day">Day</button>
+              <button type="button" data-theme="night" class="seg-btn" data-i18n="set_theme_night">Night</button>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="set_motion">Screen shake &amp; effects</strong>
+              <small data-i18n="set_motion_desc">Turn off for a calmer pond on small screens.</small>
+            </span>
+            <button type="button" id="set-motion" class="toggle-btn" data-on="true">On</button>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-copy">
+              <strong data-i18n="set_tutorial">Replay tutorial</strong>
+              <small data-i18n="set_tutorial_desc">Watch the flicking lessons again.</small>
+            </span>
+            <button type="button" id="set-tutorial" class="btn btn-ghost btn-small" data-i18n="set_tutorial">Replay</button>
+          </div>
+        </section>
+
+        <section class="settings-section settings-data">
+          <h3 data-i18n="set_data">Pond log</h3>
+          <button type="button" id="settings-reset" class="btn btn-danger btn-block" data-i18n="set_reset">Clear scores</button>
+        </section>
+
+        <button type="button" id="settings-done" class="btn btn-leaf btn-block" data-i18n="set_done">Done</button>
+      </div>
+    </div>
+
+    <!-- ==================== 玩法说明 ==================== -->
+    <div id="overlay-howto" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+      <div class="panel panel-howto">
+        <header class="panel-head">
+          <div>
+            <p class="kicker" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+            <h2 id="howto-title" data-i18n="howto_title">How to Play</h2>
+          </div>
+          <button type="button" id="howto-close-x" class="close-btn" aria-label="Close">×</button>
+        </header>
+
+        <div class="howto-grid">
+          <article>
+            <span class="howto-num">01</span>
+            <h3 data-i18n="howto_1_title">Watch the lanes</h3>
+            <p data-i18n="howto_1_body">Flies buzz in from both sides across six lanes above the pond.</p>
+          </article>
+          <article>
+            <span class="howto-num">02</span>
+            <h3 data-i18n="howto_2_title">Flick your tongue</h3>
+            <p data-i18n="howto_2_body">Move to aim — the frog's eyes follow you. Click or tap and the tongue snaps out to that exact spot.</p>
+          </article>
+          <article>
+            <span class="howto-num">03</span>
+            <h3 data-i18n="howto_3_title">Golden treats</h3>
+            <p data-i18n="howto_3_body">A shimmering gold fly is worth 3 points. It's fast — stay sharp!</p>
+          </article>
+          <article>
+            <span class="howto-num">04</span>
+            <h3 data-i18n="howto_4_title">Beware the wasp</h3>
+            <p data-i18n="howto_4_body">Licking a wasp stuns your tongue for a moment. Let them buzz past.</p>
+          </article>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" id="howto-watch" class="btn btn-ghost btn-block" data-i18n="set_tutorial">Replay tutorial</button>
+          <button type="button" id="howto-close" class="btn btn-leaf btn-block" data-i18n="howto_close">Let's feast</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 分享 ==================== -->
+    <div id="overlay-share" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <div class="panel panel-share">
+        <header class="panel-head">
+          <div>
+            <p class="kicker" data-i18n="menu_sub">FROG TONGUE FRENZY</p>
+            <h2 id="share-title" data-i18n="share_title">Share the feast</h2>
+            <p id="share-sub" class="panel-sub" data-i18n="share_sub">Drop a nickname for your challenge card — totally optional.</p>
+          </div>
+          <button type="button" id="share-close-x" class="close-btn" aria-label="Close share">×</button>
+        </header>
+
+        <div class="share-body">
+          <div class="share-card-wrap">
+            <canvas id="share-card-canvas" width="1200" height="630" aria-label="Feast poster preview"></canvas>
+            <p class="share-card-note" data-i18n="share_cta">Play free on pipygames.com</p>
+          </div>
+
+          <div class="share-side">
+            <label class="field" for="share-name">
+              <span data-i18n="share_name_ph">Your nickname (optional)</span>
+              <input id="share-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" data-i18n-ph="share_name_ph" placeholder="Your nickname (optional)" />
+            </label>
+
+            <div id="share-platforms" class="share-platforms"></div>
+
+            <input id="share-copy-field" class="copy-field hidden" readonly aria-label="Share link" />
+            <div class="share-actions">
+              <button type="button" id="share-native" class="btn btn-ghost hidden" data-i18n="share_native">More…</button>
+              <button type="button" id="share-copy" class="btn btn-ghost" data-i18n="share_copy">Copy link</button>
+              <button type="button" id="share-download" class="btn btn-leaf" data-i18n="share_download">Save card</button>
+            </div>
+            <p class="share-footer" id="share-caption-plain">Flick your tongue, feast on flies — free on pipygames.com</p>
+          </div>
+        </div>
+
+        <button type="button" id="share-close" class="btn btn-quiet btn-block share-close-btn" data-i18n="back">Back</button>
+      </div>
+    </div>
+
+    <!-- ==================== 域名锁 ==================== -->
+    <div id="overlay-domain" class="overlay overlay-domain hidden" role="dialog" aria-modal="true" aria-labelledby="domain-title">
+      <div class="panel panel-domain">
+        <div class="domain-emblem"><img src="assets/images/sprites/emblem.png" alt="" /></div>
+        <p class="kicker">PIPY GAMES</p>
+        <h2 id="domain-title" data-i18n="domain_title">This pond is off the map</h2>
+        <p id="domain-body" class="domain-body" data-i18n="domain_body">Pond Feast is licensed to run on localhost and pipygames.com. Redirecting you to the official pond in 3…</p>
+        <p id="domain-host" class="domain-host"></p>
+        <button type="button" id="domain-go" class="btn btn-leaf" data-i18n="domain_now">Take me there</button>
+      </div>
+    </div>
+
+    <!-- ==================== 广告占位 ==================== -->
+    <div id="overlay-ad" class="overlay overlay-ad hidden" role="dialog" aria-modal="true" aria-label="Advertisement">
+      <div class="ad-card">
+        <span class="ad-tag">AD</span>
+        <span class="ad-rings" aria-hidden="true"></span>
+        <p id="ad-text" data-i18n="ad_playing">Advertisement</p>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="fatal" class="fatal hidden" role="alert">
+      <div class="fatal-box">
+        <img src="assets/images/sprites/emblem.png" alt="" />
+        <h2 data-i18n="fatal_title">The pond went dark</h2>
+        <p id="fatal-msg" data-i18n="fatal_msg">Something spooked the frog. Reload to feast again.</p>
+        <button type="button" id="fatal-reload" class="btn btn-leaf" onclick="location.reload()" data-i18n="fatal_reload">Reload</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "pond-feast/": "./"
+    }
+  }
+  </script>
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
